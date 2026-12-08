@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos54.erdos_54"
+  ],
+  "definition_names": [
+    "Erdos54.PositiveNatSet",
+    "Erdos54.Coloring",
+    "Erdos54.MonochromaticSum",
+    "Erdos54.RamseyComplete",
+    "Erdos54.RamseyTwoComplete",
+    "Erdos54.countUpTo",
+    "Erdos54.HasLogSquaredCountingBound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

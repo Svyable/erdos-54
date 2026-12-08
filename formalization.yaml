@@ -1,0 +1,109 @@
+version: v0.4
+project:
+  name: 'Erdős Problem 54: a Ramsey 2-complete set with O((log N)^2) elements up to N'
+  description: A set A of positive integers is Ramsey 2-complete if, for every 2-colouring of A, every
+    large enough integer is a sum of distinct elements of A of one colour. Erdős Problem 54 asks how slowly
+    the counting function of such a set can grow; Conlon, Fox and Pham proved that O((log N)^2) is possible.
+    This project contains a Lean proof of that bound. The Lean proof is Boris Alexeev's formalisation
+    from his lean-proofs repository, ported without mathematical change to a current Lean and Mathlib.
+  authors:
+  - Boris Alexeev
+  license: Apache-2.0
+  responsible_maintainers:
+  - Sven Hardy Benson
+classification:
+  arxiv:
+  - math.CO
+  - math.NT
+  msc2020:
+  - 11B13
+  - 05D10
+sources:
+- title: Subset sums, completeness and colorings
+  authors:
+  - David Conlon
+  - Jacob Fox
+  - Huy Tuan Pham
+  type: paper
+  location: arXiv:2104.14766
+  relationship: formalizes
+  note: 'Named in the original Lean file as the informal source (Informal authors: David Conlon, Jacob
+    Fox, Huy Tuan Pham). The submitter has not compared the Lean proof with the paper line by line.'
+  license: unknown
+  author_endorsement: n/a
+- title: Erdős Problem 54
+  type: other
+  location: https://www.erdosproblems.com/54
+  relationship: background
+  note: The problem as listed on the Erdős problems site.
+  license: unknown
+  author_endorsement: n/a
+related_formalizations:
+- id: https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos54.lean
+  relationship: adapts
+  note: 'This project is a port of that formalisation (Boris Alexeev''s lean-proofs repository, Lean and
+    Mathlib v4.33.0, Apache 2.0): the file and its local imports are copied, given the module header,
+    renamed under Solution.*, and adapted to Mathlib v4.35.0-rc2 by the changes listed in PORT-CHANGES.md.
+    Three small fixes were needed (a simp lemma no longer unfolding an unexposed Mathlib definition, private
+    definitions used by public ones, and one redundant tactic). No statement and no definition was changed.'
+status:
+  scope: 'Formalized: there is a set A of positive integers that is Ramsey 2-complete and has at most
+    C (log N)^2 elements in {1, ..., N} for all large N, as Erdos54.erdos_54. Not formalized: the matching
+    lower bound (see Erdős Problem 55).'
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-5.6 Sol
+    framework: Codex
+    tool_setup: 'As recorded by Boris Alexeev in the header of the original file ("Formal authors: Codex,
+      GPT-5.6 Sol") and in data/sources.yaml of his repository. The submitter has no further details of
+      the tools, prompts, cost or time.'
+    cost:
+      wall_time: unknown
+      spend_usd: unknown
+      hardware: unknown
+    prompting_notes: n/a
+  - method: agent
+    models:
+    - Claude Opus 5.5 (Anthropic)
+    framework: Claude Code
+    tool_setup: 'The port only: a Claude Code agent, directed by the maintainer, ran the script that copies
+      the files and adds the module header, fixed the build against Mathlib v4.35.0-rc2, cut the statement
+      and its definitions verbatim into Challenge.lean, and wrote the metadata.'
+    cost:
+      wall_time: under one hour
+      spend_usd: subscription-based
+      hardware: cloud container
+    prompting_notes: n/a
+  spend_usd: unknown
+  notes: The proof is AI-generated work published by Boris Alexeev. The port did not change any statement,
+    definition or proof idea.
+fidelity:
+  divergences: 'Against the source: the threshold beyond which every integer is a monochromatic sum may
+    depend on the colouring, as in the original quantifier order; sums use distinct elements (finite sets
+    of the subtype of A); ''O((log N)^2)'' is read as one constant C > 0 with the bound for all large
+    N. Against the original Lean file: none in the statement or the definitions.'
+review:
+  status: self-assessed
+  notes: 'The proof is checked by the Lean kernel; #print axioms on Erdos54.erdos_54 gives only propext,
+    Classical.choice and Quot.sound. Comparator checks that the theorem and each definition agree between
+    Challenge.lean and the Solution modules. No human has reviewed the mathematics of the Lean proof for
+    this submission.'
+alignment:
+  namespace: Erdos54
+  statements:
+  - source: Erdős Problem 54; Conlon, Fox and Pham
+    lean: Erdos54.erdos_54
+    module: Challenge
+    status: proved
+    note: The O((log N)^2) upper bound for a Ramsey 2-complete set.
+acknowledgements: Boris Alexeev, for the formalisation and for agreeing to Palomar entries made on his
+  behalf; Paul Lezeau, who passed on that agreement; Daniel Veljjanoski, whose Erdős 1118 entry this layout
+  follows; Mathlib; the Erdős problems site and its contributors.
